@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Byte Ponto</title>
+<meta name="apple-mobile-web-app-title" content="Byte Ponto">
+<meta name="theme-color" content="#0f1110">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
+<script>
+// Link do app de ponto. Se um dia ele mudar, basta trocar aqui.
+var APP = 'https://script.google.com/macros/s/AKfycbxQK3NGAJ3sna7wsFWeUB4i1nAZI4O9KgulZTwjGqcHAoMLSlkwP0m5KN5JOlBGCHgO/exec';
+// O atalho da tela inicial guarda o endereço com ?abrir. Quem chega por ele vai direto para o app;
+// quem abre o link normal vê as instruções primeiro.
+if (navigator.standalone === true || /[?&]abrir\b/.test(location.search)) location.replace(APP);
+else history.replaceState(null, '', location.pathname + '?abrir');
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0f1110;color:#eef0ee;font:17px/1.5 -apple-system,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:420px;padding:max(40px,env(safe-area-inset-top)) 22px 40px}
+.logo{display:block;width:112px;height:112px;margin:0 auto 12px}
+h1{font-size:28px;line-height:1.2;margin:0;text-align:center}
+.sub{margin:4px 0 26px;text-align:center;color:#9aa19c}
+.btn{display:block;background:#0f7f33;color:#fff;text-align:center;text-decoration:none;font-weight:600;padding:15px;border-radius:14px}
+.btn:focus-visible{outline:3px solid #3fd06a;outline-offset:3px}
+section{margin-top:26px;padding:18px 20px;background:#191c1a;border:1px solid #2a2f2c;border-radius:16px}
+h2{font-size:18px;margin:0 0 8px}
+ol{margin:0;padding-left:22px}
+li{margin:8px 0}
+svg{width:19px;height:19px;vertical-align:-3px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icone-512.png" alt="">
+  <h1>Byte Ponto</h1>
+  <p class="sub">Registro de ponto da equipe</p>
+  <section id="ios">
+    <h2>Coloque na tela inicial do iPhone</h2>
+    <ol>
+      <li>Abra esta página no <b>Safari</b></li>
+      <li>Toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><br>Se não aparecer, toque antes em <b>•••</b></li>
+      <li>Escolha <b>Adicionar à Tela de Início</b></li>
+      <li>Toque em <b>Adicionar</b></li>
+    </ol>
+  </section>
+  <section id="android" hidden>
+    <h2>Coloque na tela inicial do Android</h2>
+    <ol>
+      <li>Abra esta página no <b>Chrome</b></li>
+      <li>Toque nos três pontinhos <b>⋮</b></li>
+      <li>Escolha <b>Adicionar à tela inicial</b> e confirme</li>
+    </ol>
+  </section>
+  <p style="margin:26px 0 0"><a class="btn" id="abrir" href="https://script.google.com/macros/s/AKfycbxQK3NGAJ3sna7wsFWeUB4i1nAZI4O9KgulZTwjGqcHAoMLSlkwP0m5KN5JOlBGCHgO/exec">Abrir o app agora</a></p>
+</main>
+<script>
+document.getElementById('abrir').href = APP;
+if (/Android/i.test(navigator.userAgent)) {
+  document.getElementById('ios').hidden = true;
+  document.getElementById('android').hidden = false;
+}
+</script>
+</body>
+</html>
